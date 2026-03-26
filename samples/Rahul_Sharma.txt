@@ -1,0 +1,86 @@
+Name: Rahul Sharma Email: rahul.sharma.dev@gmail.com Phone:
++91-9876543210 Location: Hyderabad, India
+
+  ----------------------------------------
+  SUMMARY
+  ----------------------------------------
+  Senior Software Engineer with 6+ years
+  of experience in designing and building
+  scalable distributed systems. Strong
+  expertise in data structures,
+  algorithms, and system design.
+  Passionate about solving complex
+  problems and optimizing performance.
+
+  ----------------------------------------
+
+SKILLS
+
+Programming Languages: Java, Python, C++
+
+Core Concepts: Data Structures, Algorithms, System Design, Distributed
+Systems
+
+Technologies: Microservices, REST APIs, Docker, Kubernetes
+
+Databases: MySQL, PostgreSQL, MongoDB (NoSQL)
+
+Tools: Git, Linux, CI/CD Pipelines
+
+Cloud: Google Cloud Platform (GCP), AWS
+
+Other Skills: Debugging, Performance Optimization, Problem Solving
+
+  ----------------------------------------
+  EXPERIENCE
+  ----------------------------------------
+  Senior Software Engineer ABC Tech
+  Solutions | 2021 - Present
+
+  - Designed and developed scalable
+  microservices handling 1M+ users - Built
+  REST APIs for high-performance
+  applications - Improved system
+  scalability and reduced latency by 30% -
+  Worked on distributed systems for
+  real-time data processing - Led code
+  reviews and mentored junior developers
+
+  Software Engineer XYZ Pvt Ltd | 2019 -
+  2021
+
+  - Implemented efficient algorithms for
+  data processing - Developed backend
+  services using Java and Python -
+  Collaborated with cross-functional
+  teams - Debugged and resolved production
+  issues
+  ----------------------------------------
+
+PROJECTS
+
+1.  Scalable Chat Application
+
+-   Built using microservices architecture
+-   Used Docker and Kubernetes for deployment
+-   Implemented real-time messaging system
+
+2.  E-commerce Recommendation System
+
+-   Used machine learning basics for product recommendations
+-   Improved user engagement by 20%
+
+  ----------------------------------------
+  EDUCATION
+  ----------------------------------------
+  B.Tech in Computer Science JNTU
+  Hyderabad | 2015 - 2019
+
+  ----------------------------------------
+
+KEYWORDS MATCHED
+
+data structures, algorithms, system design, distributed systems,
+microservices, scalability, performance, java, python, c++, rest api,
+database, sql, nosql, linux, git, cloud, gcp, aws, docker, kubernetes,
+debugging, problem solving

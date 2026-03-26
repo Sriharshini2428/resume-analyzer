@@ -1,0 +1,15 @@
+John Smith
+Senior Software Engineer
+
+Skills:
+Python, JavaScript, Machine Learning, Data Analysis, Cloud Computing, TensorFlow, PyTorch, AWS, Docker, SQL, REST APIs, Git, Problem Solving, Team Leadership
+
+Experience:
+- 5 years experience in software engineering
+- Developed machine learning models using TensorFlow and PyTorch
+- Extensive experience in data analysis and visualization
+- Built scalable cloud computing solutions on AWS
+- Strong problem solving and communication skills
+- Led a team of 4 developers on data pipeline projects
+- Proficient in Python and JavaScript development
+- Experience with Docker containerization and CI/CD

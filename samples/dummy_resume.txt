@@ -1,0 +1,3 @@
+Software Engineer
+Technologies: Python, React, Node, AWS, System Design, SQL
+Experience: 5 years building scalable web applications.
