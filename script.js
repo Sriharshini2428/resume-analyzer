@@ -730,7 +730,10 @@ function populateDsaModal() {
     const jdKeywords = analysisData.jdKeywords.slice(0, 30); // limit to top 30 for visualization
     jdHashmap.innerHTML = jdKeywords.map(kw => `
         <div class="hash-bucket">
-            <div class="hash-key">${kw}</div>
+            <div class="hash-key">"${kw}"</div>
+            <div class="hash-connection">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
             <div class="hash-value">${analysisData.jdFreq[kw]}</div>
         </div>
     `).join('');
@@ -839,7 +842,10 @@ function renderCandidateDsa(candidate) {
     } else {
         candidateHashmap.innerHTML = matchingKeys.map(kw => `
             <div class="hash-bucket">
-                <div class="hash-key">${kw}</div>
+                <div class="hash-key">"${kw}"</div>
+                <div class="hash-connection">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </div>
                 <div class="hash-value">${candidate.map[kw]}</div>
             </div>
         `).join('');
