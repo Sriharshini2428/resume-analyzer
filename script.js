@@ -90,6 +90,17 @@ if (navHowItWorks) {
     });
 }
 
+// Nav "About Us" link opens the modal
+const navAboutUs = document.getElementById('navAboutUs');
+if (navAboutUs) {
+    navAboutUs.addEventListener('click', (e) => {
+        e.preventDefault();
+        const aboutModal = document.getElementById('aboutModal');
+        if (aboutModal) aboutModal.classList.remove('hidden');
+    });
+}
+
+
 // ===========================================
 //  Navigation
 // ===========================================
@@ -700,6 +711,24 @@ howItWorksModal.addEventListener('click', (e) => {
         howItWorksModal.classList.add('hidden');
     }
 });
+
+// About Us Modal
+const aboutModal = document.getElementById('aboutModal');
+const closeAboutBtn = document.getElementById('closeAboutBtn');
+
+if (closeAboutBtn) {
+    closeAboutBtn.addEventListener('click', () => {
+        aboutModal.classList.add('hidden');
+    });
+}
+
+if (aboutModal) {
+    aboutModal.addEventListener('click', (e) => {
+        if (e.target === aboutModal) {
+            aboutModal.classList.add('hidden');
+        }
+    });
+}
 
 if (viewDsaBtn) {
     viewDsaBtn.addEventListener('click', () => {

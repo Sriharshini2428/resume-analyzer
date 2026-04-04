@@ -26,7 +26,7 @@
                 <div class="nav-links">
                     <a href="#landing" class="nav-link active">Home</a>
                     <a href="#howItWorksModal" class="nav-link" id="navHowItWorks">How it Works</a>
-                    <a href="#about" class="nav-link">About Us</a>
+                    <a href="#aboutModal" class="nav-link" id="navAboutUs">About Us</a>
                     <button class="nav-theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
                         <span class="theme-icon sun">☀️</span>
                         <span class="theme-icon moon">🌙</span>
@@ -405,6 +405,50 @@
                                 <p>Candidates sorted from highest to lowest match score. Gold/silver/bronze badges for the top three.</p>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+    <!-- ==================== ABOUT US MODAL ==================== -->
+    <div class="modal hidden" id="aboutModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2>About Us <span class="badge" style="margin-left:8px; margin-bottom:0;">Team</span></h2>
+                <button class="close-btn" id="closeAboutBtn">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc" style="text-align: center; margin-bottom: 40px; font-size: 1.1rem;">Meet the talented team behind the AI Resume Ranking System.</p>
+                
+                <div class="team-grid">
+                    <!-- Team Member 1 -->
+                    <div class="team-card">
+                        <div class="team-avatar-wrapper">
+                            <div class="team-avatar-bg" style="--team-glow: #0084FF;"></div>
+                            <div class="team-avatar" style="color: #0084FF;">C</div>
+                        </div>
+                        <h3 class="team-name">K. Charith</h3>
+                        <div class="team-role">Logic & Core Architecture</div>
+                    </div>
+
+                    <!-- Team Member 2 -->
+                    <div class="team-card">
+                        <div class="team-avatar-wrapper">
+                            <div class="team-avatar-bg" style="--team-glow: #00D68F;"></div>
+                            <div class="team-avatar" style="color: #00D68F;">M</div>
+                        </div>
+                        <h3 class="team-name">M. Mahesh</h3>
+                        <div class="team-role">Design and UI</div>
+                    </div>
+
+                    <!-- Team Member 3 -->
+                    <div class="team-card">
+                        <div class="team-avatar-wrapper">
+                            <div class="team-avatar-bg" style="--team-glow: #FFAA00;"></div>
+                            <div class="team-avatar" style="color: #FFAA00;">M</div>
+                        </div>
+                        <h3 class="team-name">V. Manasa</h3>
+                        <div class="team-role">Testing & Quality Assurance</div>
                     </div>
                 </div>
             </div>
