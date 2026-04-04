@@ -137,7 +137,7 @@ function showPanel(panel) {
     resultsPanel.classList.add('hidden');
 
     const steps = document.querySelectorAll('.step');
-    const lines = document.querySelectorAll('.step-line');
+    const lines = document.querySelectorAll('.step-connector');
 
     steps.forEach(s => { s.classList.remove('active', 'completed'); });
     lines.forEach(l => { l.classList.remove('active'); });
