@@ -58,12 +58,12 @@ Because the application spins up background Web Workers (for document processing
 ### Pre-requisites
 Make sure you have cloned the repository to your local system:
 ```bash
-git clone https://github.com/divinerealmk9l0p2-netizen/Resume_ranking_system.git
-cd Resume_ranking_system
+git clone https://github.com/CharithTech/RankForge.git
+cd RankForge
 ```
 
 ### Option 1: Using VS Code + Live Server (Recommended)
-1. Open the project folder (`Resume_ranking_system`) in Visual Studio Code.
+1. Open the project folder (`RankForge`) in Visual Studio Code.
 2. Navigate to extensions and install **"Live Server"** (by Ritwick Dey).
 3. Open `index.html` in your workspace.
 4. Right-click anywhere in the code window and click **"Open with Live Server"**.
