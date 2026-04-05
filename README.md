@@ -1,4 +1,4 @@
-# 🚀 AI Resume Ranking System
+# 🚀 RankForge
 
 A browser-based, client-side liquid glass application that evaluates and ranks candidate resumes against a Job Description using mathematically sound TF-IDF (Term Frequency - Inverse Document Frequency) keyword scoring.
 
@@ -35,7 +35,7 @@ The algorithm determines the highest theoretical score available (a "Perfect Can
 - **Zero Backend Architecture**: All mathematical processing and file ingestion executes purely within your browser context to guarantee data privacy.
 - **Multi-Format Ingestion**: Native dropzone capability securely parsing text from `.pdf`, `.docx`, and `.txt` arrays. 
 - **Liquid Glass Interface**: A premium "Liquid Glass" dark-theme dashboard. Provides fluid CSS animations, gradient score trackers, and responsive UI from scratch without bloated design frameworks.
-- **Intelligent Feedback Analysis**: Generates dynamic feedback pills, calculating highest-leverage missing metrics and suggesting exactly what technologies the candidate should acquire to bolster their score.
+- **Feedback Analysis**: Generates dynamic feedback pills, calculating highest-leverage missing metrics and suggesting exactly what technologies the candidate should acquire to bolster their score.
 - **Algorithm Explorer (DSA)**: Includes an interactive visualizer detailing exactly how Hash Maps are bridged together, providing candidate-by-candidate breakdowns of the localized TF-IDF mechanics.
 
 ---

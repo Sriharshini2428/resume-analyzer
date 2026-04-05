@@ -1,8 +1,8 @@
-/* ============================================
-   AI Resume Ranking System - JavaScript Logic
-   ============================================ */
+/* 
+    RankForge - JavaScript Logic
+   */
 
-// ---------- DOM Elements ----------
+//DOM Elements
 const themeToggle = document.getElementById('themeToggle');
 const landing = document.getElementById('landing');
 const appSection = document.getElementById('appSection');
@@ -32,11 +32,11 @@ const resultsSummary = document.getElementById('resultsSummary');
 const resultsGrid = document.getElementById('resultsGrid');
 const startOverBtn = document.getElementById('startOverBtn');
 
-// ---------- State ----------
+// State
 let uploadedFiles = []; // { name, content, size }
 let analysisData = null; // Stores data for DSA visualizer
 
-// ---------- Tech Dictionary (Whitelist for Keyword Extraction) ----------
+//Tech Dictionary (Whitelist for Keyword Extraction)
 const TECH_DICTIONARY = new Set([
     // Languages
     'javascript', 'js', 'python', 'java', 'c++', 'cpp', 'c#', 'csharp', 'c', 'ruby', 'go', 'golang', 'rust', 'swift', 'kotlin', 'php', 'typescript', 'ts', 'scala', 'dart', 'r', 'sql', 'nosql', 'html', 'css', 'bash', 'shell', 'solidity', 'assembly', 'perl', 'lua', 'haskell', 'clojure', 'elixir', 'erlang', 'f#', 'objective-c', 'vb.net', 'matlab', 'groovy',
@@ -52,18 +52,14 @@ const TECH_DICTIONARY = new Set([
     'agile', 'scrum', 'kanban', 'lean', 'waterfall', 'oop', 'fp', 'mvc', 'mvvm', 'microservices', 'monolith', 'serverless', 'tdd', 'bdd', 'ddd', 'machine-learning', 'ml', 'ai', 'artificial-intelligence', 'data-science', 'blockchain', 'web3', 'smart-contracts', 'ui', 'ux', 'ui/ux', 'frontend', 'front-end', 'backend', 'back-end', 'fullstack', 'full-stack', 'qa', 'testing', 'automation', 'devops', 'devsecops', 'sre', 'finops', 'sysadmin', 'dba', 'seo', 'accessibility', 'a11y', 'i18n', 'l10n', 'performance', 'optimization', 'security', 'cryptography', 'encryption', 'hashing', 'algorithms', 'data-structures', 'system-design', 'architecture', 'scalability', 'high-availability', 'fault-tolerance', 'concurrency', 'multithreading', 'asynchronous', 'reactive', 'event-driven'
 ]);
 
-// ===========================================
 //  Theme Toggle
-// ===========================================
 themeToggle.addEventListener('click', () => {
     const html = document.documentElement;
     const current = html.getAttribute('data-theme');
     html.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
 });
 
-// ===========================================
 //  Mobile Nav Menu
-// ===========================================
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const navLinks = document.querySelector('.nav-links');
 
@@ -101,9 +97,7 @@ if (navAboutUs) {
 }
 
 
-// ===========================================
 //  Navigation
-// ===========================================
 startBtn.addEventListener('click', () => {
     landing.style.display = 'none';
     appSection.classList.add('active');
@@ -160,9 +154,7 @@ function showPanel(panel) {
     }
 }
 
-// ===========================================
 //  File Upload (Drag & Drop + Click)
-// ===========================================
 dropzone.addEventListener('click', () => fileInput.click());
 
 dropzone.addEventListener('dragover', (e) => {
@@ -288,17 +280,14 @@ function escapeHtml(str) {
     return div.innerHTML;
 }
 
-// ===========================================
+
 //  Job Description
-// ===========================================
 jobDescInput.addEventListener('input', () => {
     charCount.textContent = jobDescInput.value.length;
     analyzeBtn.disabled = jobDescInput.value.trim().length < 10;
 });
 
-// ===========================================
 //  Analyze & Rank
-// ===========================================
 analyzeBtn.addEventListener('click', startAnalysis);
 
 async function startAnalysis() {
@@ -378,7 +367,7 @@ function rankResumes(jobDesc, resumes) {
     // 1. Job Description processing
     const jdWords = tokenize(jobDesc);
     const jdFreq = buildFrequencyMap(jdWords); // Hash Map O(N)
-    
+
     // Sort JD keywords by frequency to determine importance
     const jdKeywords = Object.entries(jdFreq)
         .sort((a, b) => b[1] - a[1])
@@ -409,7 +398,7 @@ function rankResumes(jobDesc, resumes) {
         // formula: Math.log10(Total Docs / Docs Containing Keyword)
         // using N+1 to avoid precision issues
         const docsWithTerm = docFreq[keyword] || 0;
-        idfMap[keyword] = Math.max(0.1, Math.log10((totalDocs + 1) / (docsWithTerm + 1))); 
+        idfMap[keyword] = Math.max(0.1, Math.log10((totalDocs + 1) / (docsWithTerm + 1)));
     }
 
     // Save for visualizer
@@ -429,7 +418,7 @@ function rankResumes(jobDesc, resumes) {
         theoreticalMax += jdFreq[keyword] * idfMap[keyword] * jdFreq[keyword];
     }
     analysisData.theoreticalMax = theoreticalMax;
-    
+
     const results = resumeFreqMaps.map((candidate, idx) => {
         let rawScore = 0;
         const matchedKeywords = [];
@@ -440,18 +429,18 @@ function rankResumes(jobDesc, resumes) {
             const jdCount = jdFreq[keyword];
             const resumeCount = candidate.map[keyword] || 0;
             const idf = idfMap[keyword];
-            
+
             if (resumeCount > 0) {
                 // TF: term frequency in resume
                 // Can normalize by log: 1 + Math.log10(resumeCount)
-                const tf = resumeCount; 
-                
+                const tf = resumeCount;
+
                 // Weight based on importance in Job Description as well
                 const termScore = tf * idf * jdCount;
                 rawScore += termScore;
-                
+
                 matchedKeywords.push(keyword);
-                
+
                 keywordStats.push({
                     keyword,
                     jdCount,
@@ -466,7 +455,7 @@ function rankResumes(jobDesc, resumes) {
                     keyword,
                     potentialScore: idf * jdCount * 1 // Assessing TF-IDF impact if added once
                 });
-                
+
                 keywordStats.push({
                     keyword,
                     jdCount,
@@ -477,7 +466,7 @@ function rankResumes(jobDesc, resumes) {
                 });
             }
         }
-        
+
         // Sort missing skills by potential impact descending
         missingSkills.sort((a, b) => b.potentialScore - a.potentialScore);
         const suggestedSkills = missingSkills.map(s => s.keyword);
@@ -513,10 +502,7 @@ function rankResumes(jobDesc, resumes) {
 
     return results;
 }
-
-// ===========================================
 //  Display Results
-// ===========================================
 function displayResults(results) {
     const topScore = results.length > 0 ? results[0].score : 0;
     const avgScore = results.length > 0
@@ -558,29 +544,29 @@ function displayResults(results) {
             : 0;
 
         let chanceHtml = '';
-        
+
         const successMsgs = [
             "Excellent fit! High chance of scoring an interview.",
             "Top-tier match! Their skills perfectly align with the role.",
             "Standout candidate! Highly recommended for an immediate interview.",
             "Exceptional alignment! They have the exact experience needed."
         ];
-        
+
         const accentMsgs = [
             "Solid foundation. A few core skills away from being a top candidate.",
             "Good potential! Strong match, but missing some secondary skills.",
             "Strong contender. They have most of the requirements covered.",
             "Promising profile! Worth a closer look for this position."
         ];
-        
+
         const warningMsgs = [
             "Keep building! Focus on acquiring these key missing skills.",
             "Needs more experience in the core technologies required.",
             "A bit of a stretch. Might be better suited for a junior role.",
             "Lacking key alignments. Consider focusing on the missing keywords."
         ];
-        
-        if (result.score >= 80) {
+
+        if (result.score >= 65) {
             const msg = successMsgs[Math.floor(Math.random() * successMsgs.length)];
             chanceHtml = `
                 <div class="chance-pill chance-pill-success">
@@ -588,7 +574,7 @@ function displayResults(results) {
                     ${msg}
                 </div>
             `;
-        } else if (result.score >= 50) {
+        } else if (result.score >= 45) {
             const msg = accentMsgs[Math.floor(Math.random() * accentMsgs.length)];
             chanceHtml = `
                 <div class="chance-pill chance-pill-accent">
@@ -654,21 +640,21 @@ function displayResults(results) {
             document.querySelectorAll('.score-fill').forEach(bar => {
                 bar.style.width = bar.dataset.target + '%';
             });
-            
+
             // Animate number counters
             document.querySelectorAll('.counter-value').forEach(counter => {
                 const target = +counter.dataset.target;
                 const duration = 1500;
                 const startTime = performance.now();
-                
+
                 function updateCounter(currentTime) {
                     const elapsed = currentTime - startTime;
                     const progress = Math.min(elapsed / duration, 1);
                     // easeOutQuart
                     const ease = 1 - Math.pow(1 - progress, 4);
-                    
+
                     counter.textContent = Math.round(target * ease);
-                    
+
                     if (progress < 1) {
                         requestAnimationFrame(updateCounter);
                     } else {
@@ -681,9 +667,7 @@ function displayResults(results) {
     });
 }
 
-// ===========================================
 //  DSA Visualizer Modal Logic
-// ===========================================
 const dsaModal = document.getElementById('dsaModal');
 const closeModalBtn = document.getElementById('closeModalBtn');
 const viewDsaBtn = document.getElementById('viewDsaBtn');
@@ -768,7 +752,7 @@ function populateDsaModal() {
     `).join('');
 
     // 2. Populate Dropdown
-    candidateSelect.innerHTML = analysisData.candidates.map((cand, idx) => 
+    candidateSelect.innerHTML = analysisData.candidates.map((cand, idx) =>
         `<option value="${idx}">${cand.name}</option>`
     ).join('');
 
